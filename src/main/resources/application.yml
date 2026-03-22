@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: db-explorer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=testlocal
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: LocalPostgresHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      auto-commit: true
+      data-source-properties:
+        cachePrepStmts: true
+        prepStmtCacheSize: 250
+        prepStmtCacheSqlLimit: 2048
+    jpa:
+      database-platform: org.hibernate.dialect.PostgreSQLDialect
+      hibernate:
+        ddl-auto: none
+      show-sql: true
+      properties:
+        hibernate:
+          format_sql: true
+          default_schema: testlocal
+          connection:
+            driver_class: org.postgresql.Driver
+            isolation: TRANSACTION_READ_COMMITTED
+
+logging:
+  level:
+    com.zaxxer.hikari: DEBUG
+    org.hibernate.orm.connections.pooling: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.jdbc.datasource: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
